@@ -4,19 +4,22 @@
 <title>For Meenakshi ❤️</title>
 <style>
 body {
+  margin: 0;
   background: linear-gradient(to right, #ffdde1, #ee9ca7);
   text-align: center;
-  font-family: 'Arial', sans-serif;
-  padding-top: 80px;
-  color: #fff;
-  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  overflow-x: hidden;
 }
-h1 { font-size: 40px; }
+
+h1 { margin-top: 60px; font-size: 40px; }
+
 p {
   font-size: 22px;
-  width: 70%;
+  width: 75%;
   margin: auto;
 }
+
 button {
   background-color: #ff4d6d;
   border: none;
@@ -32,37 +35,49 @@ button:hover {
   background-color: #ff1e4d;
   transform: scale(1.1);
 }
-#proposalButtons {
+
+#proposalButtons { display: none; position: relative; }
+#finalMessage { display: none; font-size: 26px; margin-top: 20px; font-weight: bold; }
+#noBtn { position: absolute; }
+
+/* Ring animation */
+#ring {
   display: none;
-  margin-top: 20px;
-  position: relative;
+  font-size: 80px;
+  animation: popRing 1s ease forwards;
 }
-#finalMessage {
-  display: none;
-  font-size: 24px;
-  margin-top: 20px;
-  font-weight: bold;
-}
-#noBtn {
-  position: absolute;
+@keyframes popRing {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
 }
 
-/* Floating hearts */
-.heart {
-  position: absolute;
-  color: #ff4d6d;
-  font-size: 20px;
-  animation: float 6s linear infinite;
+/* Fireworks canvas */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
 }
-@keyframes float {
-  0% { transform: translateY(100vh); opacity: 1; }
-  100% { transform: translateY(-10vh); opacity: 0; }
+
+/* Slideshow */
+#slideshow {
+  margin-top: 40px;
+}
+.slide {
+  display: none;
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.6);
 }
 </style>
 </head>
 <body>
 
-<!-- Romantic Background Music -->
+<canvas id="fireworks"></canvas>
+
 <audio autoplay loop>
   <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6b9baf8b4f.mp3" type="audio/mpeg">
 </audio>
@@ -70,9 +85,9 @@ button:hover {
 <h1>Happy Valentine’s Day Meenakshi ❤️</h1>
 
 <p>
-Meenakshi, you are the cutest girl with beauty that melts my heart  
-and that naughty smile that steals it completely 😘💕  
-Every moment with you feels magical and special.
+Meenakshi, your smile lights up my world.  
+You are cute, beautiful, and a little dangerously charming 😏💕  
+Every moment with you feels magical.
 </p>
 
 <button onclick="showProposal()">Click for a Surprise 💌</button>
@@ -84,26 +99,39 @@ Every moment with you feels magical and special.
   <button id="noBtn">No 🙈</button>
 </div>
 
+<div id="ring">💍</div>
+
 <div id="finalMessage">
-  I knew it 😏💕  
-  You just made me the happiest person alive, Meenakshi 😘  
-  Forever starts now ❤️ – Yours, Sujith
+  You said YES 😍🔥<br><br>
+  This ring is for the queen of my heart 💖  
+  Our forever starts now ❤️ – Yours, Sujith
+</div>
+
+<!-- Slideshow Section -->
+<div id="slideshow">
+  <!-- Replace image1.jpg, image2.jpg etc with your real image names -->
+  <img class="slide" src="image1.jpg">
+  <img class="slide" src="image2.jpg">
+  <img class="slide" src="image3.jpg">
 </div>
 
 <script>
+
+// Show proposal
 function showProposal() {
   document.getElementById("proposalButtons").style.display = "block";
 }
 
-// Yes button action
+// YES action
 function sayYes() {
   document.getElementById("proposalButtons").style.display = "none";
+  document.getElementById("ring").style.display = "block";
   document.getElementById("finalMessage").style.display = "block";
+  launchFireworks();
 }
 
-// Make No button run away
+// Running No button
 const noBtn = document.getElementById("noBtn");
-
 noBtn.addEventListener("mouseover", function() {
   const x = Math.random() * (window.innerWidth - 150);
   const y = Math.random() * (window.innerHeight - 150);
@@ -111,15 +139,42 @@ noBtn.addEventListener("mouseover", function() {
   noBtn.style.top = y + "px";
 });
 
-// Floating hearts animation
-for (let i = 0; i < 25; i++) {
-  let heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = "❤";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (3 + Math.random() * 5) + "s";
-  document.body.appendChild(heart);
+// Fireworks animation
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function launchFireworks() {
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => {
+      let x = Math.random() * canvas.width;
+      let y = Math.random() * canvas.height / 2;
+      for (let j = 0; j < 50; j++) {
+        ctx.beginPath();
+        ctx.arc(x + Math.random()*100-50, y + Math.random()*100-50, 3, 0, Math.PI*2);
+        ctx.fillStyle = "hsl(" + Math.random()*360 + ",100%,50%)";
+        ctx.fill();
+      }
+    }, i * 200);
+  }
 }
+
+// Slideshow
+let slideIndex = 0;
+const slides = document.getElementsByClassName("slide");
+
+function showSlides() {
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) { slideIndex = 1; }
+  slides[slideIndex-1].style.display = "block";
+  setTimeout(showSlides, 3000);
+}
+showSlides();
+
 </script>
 
 </body>

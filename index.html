@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Meenakshi ❤️</title>
+<style>
+body {
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+  padding-top: 80px;
+  color: #fff;
+  overflow: hidden;
+}
+h1 { font-size: 40px; }
+p {
+  font-size: 22px;
+  width: 70%;
+  margin: auto;
+}
+button {
+  background-color: #ff4d6d;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+button:hover {
+  background-color: #ff1e4d;
+  transform: scale(1.1);
+}
+#proposalButtons {
+  display: none;
+  margin-top: 20px;
+  position: relative;
+}
+#finalMessage {
+  display: none;
+  font-size: 24px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+#noBtn {
+  position: absolute;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Romantic Background Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6b9baf8b4f.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Happy Valentine’s Day Meenakshi ❤️</h1>
+
+<p>
+Meenakshi, you are the cutest girl with beauty that melts my heart  
+and that naughty smile that steals it completely 😘💕  
+Every moment with you feels magical and special.
+</p>
+
+<button onclick="showProposal()">Click for a Surprise 💌</button>
+
+<div id="proposalButtons">
+  <p>Will you be my forever Valentine? 🌹❤️</p>
+  <button onclick="sayYes()">Yes 💖</button>
+  <button onclick="sayYes()">Of Course Yes 😍</button>
+  <button id="noBtn">No 🙈</button>
+</div>
+
+<div id="finalMessage">
+  I knew it 😏💕  
+  You just made me the happiest person alive, Meenakshi 😘  
+  Forever starts now ❤️ – Yours, Sujith
+</div>
+
+<script>
+function showProposal() {
+  document.getElementById("proposalButtons").style.display = "block";
+}
+
+// Yes button action
+function sayYes() {
+  document.getElementById("proposalButtons").style.display = "none";
+  document.getElementById("finalMessage").style.display = "block";
+}
+
+// Make No button run away
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function() {
+  const x = Math.random() * (window.innerWidth - 150);
+  const y = Math.random() * (window.innerHeight - 150);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// Floating hearts animation
+for (let i = 0; i < 25; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
